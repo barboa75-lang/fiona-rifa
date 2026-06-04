@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ação entre Amigos – Fiona 🐾</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fce4ec;font-family:'Nunito',sans-serif;min-height:100vh}
+.hero{background:linear-gradient(135deg,#f8bbd0,#fce4ec 60%);padding:24px 20px 14px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'♥';position:absolute;font-size:120px;color:#f48fb1;opacity:.12;top:-20px;left:-20px;pointer-events:none}
+.hero::after{content:'♥';position:absolute;font-size:80px;color:#f48fb1;opacity:.12;bottom:-10px;right:10px;pointer-events:none}
+.hero h1{font-family:'Pacifico',cursive;font-size:clamp(1.8rem,6vw,3rem);color:#e91e8c;text-shadow:2px 2px 0 #fff;line-height:1.1}
+.hero .sub{background:#2e7d32;color:#fff;display:inline-block;padding:6px 20px;border-radius:20px;margin:10px 0 4px;font-weight:700;font-size:.88rem}
+.fiona-wrap{display:flex;justify-content:center;margin:14px 0 4px}
+.fiona-wrap img{width:130px;height:130px;object-fit:cover;border-radius:50%;border:5px solid #e91e8c;box-shadow:0 4px 20px #e91e8c55}
+.info-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px 14px 0}
+.card{background:#fff;border-radius:16px;padding:12px 16px;flex:1;min-width:160px;max-width:240px;text-align:center;box-shadow:0 4px 14px #e91e8c1a}
+.card .lbl{font-size:.72rem;font-weight:700;color:#9e9e9e;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.card .val{font-size:1.3rem;font-weight:800;color:#e91e8c}
+.card .val.g{color:#2e7d32;font-size:.95rem}
+.pix-bar{background:#e91e8c;color:#fff;text-align:center;padding:11px 16px;margin:12px 14px;border-radius:13px;font-size:.92rem;font-weight:700;box-shadow:0 4px 12px #e91e8c44}
+.pix-bar span{font-size:1.2rem;letter-spacing:1px}
+.gsec{padding:10px 14px}
+.gtitle{text-align:center;font-weight:800;color:#880e4f;font-size:1rem;margin-bottom:8px}
+.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.li{display:flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:#555}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.f{background:#fff;border:2px solid #e91e8c}
+.dot.r{background:#ffcc02;border:2px solid #f9a800}
+.dot.p{background:#e91e8c}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:680px;margin:0 auto}
+.num{aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:clamp(.56rem,1.7vw,.76rem);font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s;border:2px solid #e91e8c;background:#fff;color:#e91e8c;user-select:none;position:relative}
+.num.avail:hover{transform:scale(1.13);box-shadow:0 4px 12px #e91e8c55;z-index:2}
+.num.res{background:#ffcc02;border-color:#f9a800;color:#5d4037;cursor:default}
+.num.paid{background:#e91e8c;border-color:#c2185b;color:#fff;cursor:default}
+.num .tip{display:none;position:absolute;bottom:110%;left:50%;transform:translateX(-50%);background:#333d;color:#fff;font-size:.62rem;padding:3px 7px;border-radius:6px;white-space:nowrap;z-index:10;pointer-events:none}
+.num:hover .tip{display:block}
+.finfo{background:#880e4f;color:#fff;text-align:center;padding:14px 18px;margin:14px;border-radius:13px;font-size:.86rem;line-height:1.7}
+.finfo strong{color:#ffcc02}
+.mbg{display:none;position:fixed;inset:0;background:#0009;z-index:100;align-items:center;justify-content:center;padding:14px}
+.mbg.open{display:flex}
+.modal{background:#fff;border-radius:20px;padding:24px 20px;max-width:320px;width:100%;text-align:center;position:relative;animation:pop .22s ease;max-height:92vh;overflow-y:auto}
+@keyframes pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h2{font-family:'Pacifico',cursive;color:#e91e8c;font-size:1.4rem;margin-bottom:4px}
+.nbadge{background:#e91e8c;color:#fff;font-size:1.7rem;font-weight:800;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;margin:8px auto}
+.modal p{color:#555;font-size:.86rem;margin:5px 0}
+.pbox{background:#fce4ec;border:2px dashed #e91e8c;border-radius:11px;padding:10px;margin:10px 0}
+.pbox .pk{font-size:1.15rem;font-weight:800;color:#e91e8c;letter-spacing:1px}
+.pbox small{color:#888;font-size:.73rem}
+input.iname{width:100%;padding:10px 13px;border:2px solid #f48fb1;border-radius:9px;font-family:'Nunito',sans-serif;font-size:.92rem;font-weight:700;color:#333;outline:none;margin:7px 0;transition:border .2s}
+input.iname:focus{border-color:#e91e8c}
+.bp{background:#e91e8c;color:#fff;border:none;padding:10px 0;border-radius:28px;font-size:.92rem;font-weight:700;cursor:pointer;width:100%;margin-top:5px;transition:background .2s}
+.bp:hover{background:#c2185b}
+.bo{background:#fff;color:#e91e8c;border:2px solid #e91e8c;padding:9px 0;border-radius:28px;font-size:.88rem;font-weight:700;cursor:pointer;width:100%;margin-top:5px}
+.bo:hover{background:#fce4ec}
+.xbtn{position:absolute;top:11px;right:13px;background:none;border:none;font-size:1.3rem;color:#ccc;cursor:pointer}
+.xbtn:hover{color:#e91e8c}
+.cpd{color:#2e7d32;font-size:.8rem;font-weight:700;margin-top:4px;display:none}
+.disc{font-size:.7rem;color:#aaa;margin-top:7px}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;color:#fff;border:none;padding:10px 0;border-radius:28px;font-size:.92rem;font-weight:700;cursor:pointer;width:100%;margin-top:7px;text-decoration:none}
+.wa-btn:hover{background:#1ebe57}
+.atog{text-align:center;padding:2px 14px 14px}
+.atog button{background:none;border:none;color:#bbb;font-size:.76rem;cursor:pointer;text-decoration:underline;margin:0 6px}
+.apanel{display:none;background:#fff;border-radius:16px;margin:0 14px 16px;padding:18px;box-shadow:0 4px 14px #0000001a}
+.apanel.open{display:block}
+.apanel h3{color:#880e4f;font-weight:800;font-size:.97rem;margin-bottom:10px;text-align:center}
+.alog{text-align:center}
+.alog input{width:100%;padding:9px 13px;border:2px solid #f48fb1;border-radius:9px;font-family:'Nunito',sans-serif;font-size:.9rem;margin-bottom:7px;outline:none}
+.alog input:focus{border-color:#e91e8c}
+.acon{display:none}
+.acon.open{display:block}
+.asrch{width:100%;padding:8px 13px;border:2px solid #f48fb1;border-radius:9px;font-family:'Nunito',sans-serif;font-size:.87rem;margin-bottom:10px;outline:none}
+.asrch:focus{border-color:#e91e8c}
+.alist{max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.aitem{display:flex;align-items:center;gap:7px;background:#fce4ec;border-radius:9px;padding:7px 11px}
+.nchip{background:#e91e8c;color:#fff;font-weight:800;font-size:.79rem;border-radius:5px;padding:3px 7px;min-width:34px;text-align:center}
+.oname{flex:1;font-size:.8rem;color:#555;font-weight:600}
+.aitem select{border:1.5px solid #f48fb1;border-radius:7px;padding:4px 5px;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:700;color:#333;outline:none;cursor:pointer}
+.aempty{text-align:center;color:#bbb;font-size:.85rem;padding:18px}
+.srow{display:flex;gap:7px;margin-bottom:11px}
+.sbox{flex:1;text-align:center;background:#fce4ec;border-radius:9px;padding:7px}
+.sbox .sv{font-size:1.2rem;font-weight:800;color:#e91e8c}
+.sbox .sl{font-size:.68rem;color:#888;font-weight:700}
+.sbox.g .sv{color:#2e7d32}
+.sbox.y .sv{color:#f9a800}
+.spin{text-align:center;padding:30px;color:#e91e8c;font-size:1.1rem;font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>♥ Ação entre Amigos ♥</h1>
+  <div class="sub">♥ UM PRESENTE PARA CUIDAR E ENCANTAR! ♥</div>
+</div>
+
+<div class="fiona-wrap">
+  <img id="fImg" alt="Fiona 🐾" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='130'><circle cx='65' cy='65' r='65' fill='%23f8bbd0'/><text x='65' y='85' font-size='64' text-anchor='middle'>🐾</text></svg>">
+</div>
+<p style="text-align:center;color:#880e4f;font-weight:800;font-size:.97rem;margin-bottom:2px">🐾 Ajude a Fiona a se recuperar!</p>
+
+<div class="info-row">
+  <div class="card"><div class="lbl">🎁 Prêmio</div><div class="val g">Vale O Boticário</div><div class="val">R$ 150,00</div></div>
+  <div class="card"><div class="lbl">💰 Valor por número</div><div class="val">R$ 10,00</div></div>
+  <div class="card"><div class="lbl">📅 Sorteio</div><div class="val" style="color:#880e4f;font-size:1.05rem">31/07/2026</div></div>
+</div>
+
+<div class="pix-bar">🔑 Chave PIX: <span>47991421428</span></div>
+
+<div class="gsec">
+  <div class="gtitle">🎯 Escolha o seu número e participe!</div>
+  <div class="legend">
+    <div class="li"><span class="dot f"></span> Disponível</div>
+    <div class="li"><span class="dot r"></span> Reservado</div>
+    <div class="li"><span class="dot p"></span> Pago</div>
+  </div>
+  <div class="grid" id="grid"><div class="spin">🐾 Carregando...</div></div>
+</div>
+
+<div class="finfo">
+  🐶 <strong>Sou a Fiona</strong> e preciso de cuidados.<br>
+  Estou com um tumor que precisa ser retirado.<br>
+  Cada número é um passo para minha recuperação! 💕
+</div>
+
+<div class="atog">
+  <button onclick="toggleAdmin()">⚙️ Área administrativa</button>
+  <button onclick="pickPhoto()">📷 Foto da Fiona</button>
+</div>
+<div class="apanel" id="apanel">
+  <h3>🔐 Painel Administrativo</h3>
+  <div class="alog" id="alog">
+    <p style="font-size:.82rem;color:#888;margin-bottom:8px">Digite a senha para acessar</p>
+    <input type="password" id="apass" placeholder="Senha" onkeydown="if(event.key==='Enter')chkPass()">
+    <button class="bp" onclick="chkPass()">Entrar</button>
+    <p id="aperr" style="color:#e91e8c;font-size:.78rem;margin-top:5px;display:none">Senha incorreta</p>
+  </div>
+  <div class="acon" id="acon">
+    <div class="srow">
+      <div class="sbox"><div class="sv" id="sF">-</div><div class="sl">Disponíveis</div></div>
+      <div class="sbox y"><div class="sv" id="sR">-</div><div class="sl">Reservados</div></div>
+      <div class="sbox g"><div class="sv" id="sP">-</div><div class="sl">Pagos</div></div>
+    </div>
+    <input class="asrch" id="asrch" placeholder="🔍 Buscar número ou nome..." oninput="renderAdmin()">
+    <div class="alist" id="alist"></div>
+  </div>
+</div>
+
+<!-- Modal Compra -->
+<div class="mbg" id="mbuy">
+  <div class="modal">
+    <button class="xbtn" onclick="closeBuy()">✕</button>
+    <h2>Número <span id="mN"></span></h2>
+    <div class="nbadge" id="mB"></div>
+    <p>Informe seu nome para reservar:</p>
+    <input class="iname" id="bname" placeholder="Seu nome completo" maxlength="40">
+    <div class="pbox">
+      <small>Chave PIX (Celular)</small><br>
+      <div class="pk">47991421428</div>
+    </div>
+    <button class="bp" onclick="copyPix()">📋 Copiar chave PIX</button>
+    <div class="cpd" id="cpd">✅ Chave copiada!</div>
+    <button class="bo" onclick="doReserve()">✅ Confirmar minha reserva</button>
+    <p class="disc">Após o PIX, envie o comprovante pelo WhatsApp com o número escolhido.</p>
+  </div>
+</div>
+
+<!-- Modal Confirmação -->
+<div class="mbg" id="mconf">
+  <div class="modal">
+    <div style="font-size:2.8rem">🎉</div>
+    <h2 style="font-size:1.25rem">Reserva confirmada!</h2>
+    <p style="margin-top:8px">Número <strong id="cN"></strong> reservado para<br><strong id="cNm" style="color:#e91e8c"></strong>!</p>
+    <p style="margin-top:8px;font-size:.82rem;color:#aaa">Agora envie o comprovante do PIX pelo WhatsApp 💕</p>
+    <a id="waLink" class="wa-btn" href="#" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="white"><path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.738 5.49 2.027 7.8L0 32l8.418-2.01A15.938 15.938 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.782-1.856l-.486-.288-5 1.194 1.22-4.862-.317-.5A13.266 13.266 0 012.667 16C2.667 8.637 8.637 2.667 16 2.667S29.333 8.637 29.333 16 23.363 29.333 16 29.333zm7.27-9.875c-.398-.199-2.354-1.162-2.719-1.295-.365-.133-.63-.199-.895.199-.265.398-1.028 1.295-1.26 1.56-.232.265-.465.298-.863.1-.398-.2-1.682-.62-3.203-1.977-1.184-1.057-1.983-2.362-2.215-2.76-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.698.199-.232.265-.398.398-.663.133-.265.067-.497-.033-.696-.1-.2-.895-2.158-1.226-2.954-.323-.776-.65-.67-.895-.683l-.762-.013c-.265 0-.696.1-1.061.497-.365.398-1.393 1.362-1.393 3.32s1.426 3.85 1.625 4.115c.199.265 2.807 4.286 6.802 6.012.951.41 1.693.655 2.271.838.954.303 1.823.26 2.51.158.766-.114 2.354-.962 2.686-1.891.332-.929.332-1.726.232-1.891-.1-.166-.365-.265-.763-.465z"/></svg>
+      Enviar comprovante no WhatsApp
+    </a>
+    <button class="bp" style="margin-top:8px;background:#bbb" onclick="closeConf()">Fechar</button>
+  </div>
+</div>
+
+<script>
+const PASS = 'fiona2026';
+const PIX  = '47991421428';
+const WA   = '5547991421428';
+const KEY  = 'fiona_nums_v2';
+
+// ── Dados em memória + storage compartilhado ──────────────
+let DATA = {};
+
+function initData(){
+  for(let i=1;i<=110;i++) if(!DATA[i]) DATA[i]={s:'free',o:''};
+}
+
+async function loadData(){
+  try{
+    const r = await window.storage.get(KEY, true); // shared=true → todos veem
+    if(r && r.value) DATA = JSON.parse(r.value);
+  } catch(e){ console.warn(e); }
+  initData();
+}
+
+async function saveData(){
+  try{ await window.storage.set(KEY, JSON.stringify(DATA), true); }
+  catch(e){ console.warn(e); }
+}
+
+// ── Grade ─────────────────────────────────────────────────
+function renderGrid(){
+  const g = document.getElementById('grid');
+  g.innerHTML='';
+  for(let i=1;i<=110;i++){
+    const {s,o}=DATA[i];
+    const d=document.createElement('div');
+    d.className='num '+(s==='free'?'avail':s==='reserved'?'res':'paid');
+    d.textContent=String(i).padStart(2,'0');
+    if(o){ const t=document.createElement('span');t.className='tip';t.textContent=o;d.appendChild(t); }
+    if(s==='free') d.onclick=()=>openBuy(i);
+    g.appendChild(d);
+  }
+  updStats();
+}
+
+// ── Modal compra ──────────────────────────────────────────
+let curNum=null;
+function openBuy(n){
+  curNum=n;
+  document.getElementById('mN').textContent=String(n).padStart(2,'0');
+  document.getElementById('mB').textContent=String(n).padStart(2,'0');
+  document.getElementById('bname').value='';
+  document.getElementById('cpd').style.display='none';
+  document.getElementById('mbuy').classList.add('open');
+  setTimeout(()=>document.getElementById('bname').focus(),300);
+}
+function closeBuy(){document.getElementById('mbuy').classList.remove('open');}
+document.getElementById('mbuy').addEventListener('click',e=>{if(e.target.id==='mbuy')closeBuy();});
+
+function copyPix(){
+  const copy = t => { try{ navigator.clipboard.writeText(t); } catch(e){ const el=document.createElement('textarea');el.value=t;document.body.appendChild(el);el.select();document.execCommand('copy');document.body.removeChild(el); } };
+  copy(PIX);
+  document.getElementById('cpd').style.display='block';
+}
+
+async function doReserve(){
+  const name=document.getElementById('bname').value.trim();
+  if(!name){ const i=document.getElementById('bname');i.style.borderColor='#e91e8c';i.placeholder='⚠️ Informe seu nome!';i.focus();return; }
+  DATA[curNum]={s:'reserved',o:name};
+  await saveData();
+  closeBuy();
+  const num=String(curNum).padStart(2,'0');
+  document.getElementById('cN').textContent=num;
+  document.getElementById('cNm').textContent=name;
+  const msg=encodeURIComponent(`Olá! Reservei o número *${num}* da rifa da Fiona. Meu nome: *${name}*. Segue o comprovante do PIX:`);
+  document.getElementById('waLink').href=`https://wa.me/${WA}?text=${msg}`;
+  document.getElementById('mconf').classList.add('open');
+  renderGrid();
+  if(adminAuth) renderAdmin();
+}
+function closeConf(){document.getElementById('mconf').classList.remove('open');}
+document.getElementById('mconf').addEventListener('click',e=>{if(e.target.id==='mconf')closeConf();});
+
+// ── Admin ─────────────────────────────────────────────────
+let adminOpen=false, adminAuth=false;
+function toggleAdmin(){ adminOpen=!adminOpen; document.getElementById('apanel').classList.toggle('open',adminOpen); }
+function chkPass(){
+  if(document.getElementById('apass').value===PASS){
+    document.getElementById('alog').style.display='none';
+    document.getElementById('acon').classList.add('open');
+    adminAuth=true; renderAdmin();
+  } else { document.getElementById('aperr').style.display='block'; document.getElementById('apass').value=''; }
+}
+function renderAdmin(){
+  const q=(document.getElementById('asrch').value||'').toLowerCase();
+  const list=document.getElementById('alist'); list.innerHTML='';
+  let cnt=0;
+  for(let i=1;i<=110;i++){
+    const {s,o}=DATA[i]; if(s==='free') continue;
+    const num=String(i).padStart(2,'0');
+    if(q && !num.includes(q) && !(o||'').toLowerCase().includes(q)) continue;
+    cnt++;
+    const item=document.createElement('div'); item.className='aitem';
+    item.innerHTML=`<span class="nchip">${num}</span><span class="oname">${o||'—'}</span>
+      <select onchange="chgStatus(${i},this.value)">
+        <option value="reserved" ${s==='reserved'?'selected':''}>Reservado</option>
+        <option value="paid" ${s==='paid'?'selected':''}>Pago ✅</option>
+        <option value="free">Liberar 🔓</option>
+      </select>`;
+    list.appendChild(item);
+  }
+  if(!cnt) list.innerHTML='<div class="aempty">Nenhuma reserva ainda.</div>';
+  updStats();
+}
+async function chgStatus(n,v){
+  DATA[n].s=v; if(v==='free') DATA[n].o='';
+  await saveData(); renderGrid(); renderAdmin();
+}
+function updStats(){
+  let f=0,r=0,p=0;
+  for(let i=1;i<=110;i++){ if(DATA[i].s==='free')f++; else if(DATA[i].s==='reserved')r++; else p++; }
+  const sf=document.getElementById('sF'),sr=document.getElementById('sR'),sp=document.getElementById('sP');
+  if(sf)sf.textContent=f; if(sr)sr.textContent=r; if(sp)sp.textContent=p;
+}
+
+// ── Foto ──────────────────────────────────────────────────
+async function loadPhoto(){
+  try{
+    const r=await window.storage.get('fiona_photo_v2',true);
+    if(r&&r.value) document.getElementById('fImg').src=r.value;
+  } catch(e){}
+}
+function pickPhoto(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=async()=>{
+    const file=inp.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=async e=>{
+      const b64=e.target.result;
+      document.getElementById('fImg').src=b64;
+      try{ await window.storage.set('fiona_photo_v2',b64,true); } catch(er){}
+    };
+    reader.readAsDataURL(file);
+  };
+  inp.click();
+}
+
+// ── Boot ──────────────────────────────────────────────────
+(async()=>{
+  await loadData();
+  await loadPhoto();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
